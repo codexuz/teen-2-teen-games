@@ -287,7 +287,7 @@
     gap: 10px;
     cursor: pointer;
     font-weight: 800;
-    transition: transform 0.2s var(--snap-ease), border-color 0.15s ease, background-color 0.15s ease;
+    transition: transform 0.2s var(--snap-ease), border-color 0.15s ease;
   }
 
   .book-tab:hover:not([aria-current="page"]) {
@@ -549,7 +549,7 @@
     align-items: center;
     gap: 8px;
     cursor: pointer;
-    transition: transform 0.16s var(--snap-ease), background-color 0.15s ease;
+    transition: transform 0.16s var(--snap-ease);
   }
 
   .activity-tab[aria-selected="true"] {
@@ -1080,6 +1080,163 @@
     background: var(--bg-surface);
   }
 
+  /* --- Baamboozle & Rivalry Arena --- */
+  .book-tab[data-series="Arena"][aria-current="page"] {
+    background: var(--state-primary);
+    color: #FFFFFF;
+    border-color: var(--shell-bg);
+    box-shadow: 0 5px 0 var(--shell-border), 0 10px 20px -6px rgba(30, 27, 75, 0.2);
+  }
+
+  .baamboozle-grid {
+    display: grid;
+    grid-template-columns: repeat(4, minmax(0, 1fr));
+    gap: 14px;
+  }
+
+  .baamboozle-grid[data-size="24"] {
+    grid-template-columns: repeat(6, minmax(0, 1fr));
+  }
+
+  .baamboozle-tile {
+    aspect-ratio: 4 / 3;
+    min-height: 82px;
+    border-radius: var(--radius-card);
+    border: 3px solid #818CF8;
+    background: linear-gradient(160deg, #4F46E5 0%, #312E81 100%);
+    color: #FFFFFF;
+    font-family: var(--font-display);
+    font-size: clamp(1.5rem, 3vw, 2.2rem);
+    font-weight: 700;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    justify-content: center;
+    gap: 4px;
+    cursor: pointer;
+    box-shadow: 0 6px 0 var(--shell-border), 0 12px 22px -8px rgba(30, 27, 75, 0.25);
+    transition: transform 0.16s var(--snap-ease), filter 0.15s ease;
+  }
+
+  .baamboozle-tile:hover:not(:disabled) {
+    transform: translateY(-4px) scale(1.02);
+    filter: brightness(1.08);
+  }
+
+  .baamboozle-tile:active:not(:disabled) {
+    transform: translateY(3px);
+    box-shadow: 0 2px 0 var(--shell-border);
+  }
+
+  .baamboozle-tile[data-opened="true"] {
+    background: var(--bg-subtle);
+    color: var(--ink-muted);
+    border-color: var(--border-card);
+    box-shadow: none;
+    cursor: default;
+  }
+
+  .arena-reveal {
+    background: var(--bg-subtle);
+    border: 3px solid #A5B4FC;
+    border-radius: 22px;
+    padding: clamp(18px, 3vw, 28px);
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    gap: 18px;
+  }
+
+  .timer-track {
+    width: 100%;
+    height: 12px;
+    border-radius: var(--radius-pill);
+    background: #CBD5E1;
+    overflow: hidden;
+  }
+
+  .timer-fill {
+    height: 100%;
+    border-radius: var(--radius-pill);
+    transition: width 0.9s linear, background-color 0.25s ease;
+  }
+
+  .tug-arena {
+    background: var(--bg-subtle);
+    border: 3px solid #C7D2FE;
+    border-radius: 22px;
+    padding: 18px;
+    display: flex;
+    flex-direction: column;
+    gap: 16px;
+  }
+
+  .tug-track {
+    position: relative;
+    height: 44px;
+    display: flex;
+    align-items: center;
+    padding-inline: 18px;
+  }
+
+  .tug-rope {
+    width: 100%;
+    height: 10px;
+    border-radius: var(--radius-pill);
+    background: repeating-linear-gradient(
+      45deg,
+      #F59E0B,
+      #F59E0B 12px,
+      #D97706 12px,
+      #D97706 24px
+    );
+    box-shadow: inset 0 2px 4px rgba(0, 0, 0, 0.2);
+  }
+
+  .tug-flag {
+    position: absolute;
+    top: 50%;
+    transform: translate(-50%, -50%);
+    width: 44px;
+    height: 44px;
+    border-radius: 999px;
+    border: 3px solid #FFFFFF;
+    display: grid;
+    place-items: center;
+    box-shadow: var(--shadow-float);
+    transition: left 0.35s var(--snap-ease), background-color 0.25s ease;
+  }
+
+  .podium-panel {
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    gap: 18px;
+    padding: 20px 10px;
+    text-align: center;
+  }
+
+  .podium-row {
+    display: flex;
+    flex-wrap: wrap;
+    justify-content: center;
+    gap: 16px;
+    width: 100%;
+  }
+
+  .podium-card {
+    background: var(--bg-surface);
+    border: 3px solid var(--border-card);
+    border-radius: 22px;
+    padding: 18px 24px;
+    min-width: 160px;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    gap: 8px;
+    box-shadow: var(--shadow-card);
+  }
+
   /* --- Responsive Tablet & Phone --- */
   @media (max-width: 960px) {
     .command-bar {
@@ -1138,6 +1295,14 @@
       padding: 8px;
       font-size: 0.85rem;
     }
+    .baamboozle-grid,
+    .baamboozle-grid[data-size="24"] {
+      grid-template-columns: repeat(3, minmax(0, 1fr));
+      gap: 10px;
+    }
+    .baamboozle-tile {
+      min-height: 68px;
+    }
   }
 }
 
@@ -1195,6 +1360,9 @@
     }
     .anim-enabled .wave-bar {
       animation: wavePulse 0.7s ease-in-out infinite;
+    }
+    .anim-enabled .timer-urgent {
+      animation: scoreLift 0.7s var(--lift-ease) infinite;
     }
   }
 }

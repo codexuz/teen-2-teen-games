@@ -14,6 +14,9 @@ interface ClassroomContextValue {
   nextTurn: () => void;
   awardPoints: (pts?: number, advanceTurn?: boolean) => void;
   adjustTeamScore: (teamId: string, delta: number) => void;
+  stealPoints: (fromTeamId: string, amount: number) => void;
+  swapTeamScores: (otherTeamId: string) => void;
+  doubleActiveTeamScore: () => void;
   configureTeams: (count: number, names: string[]) => void;
   resetScores: () => void;
   soloStars: number;
@@ -128,6 +131,54 @@ export const ClassroomProvider: React.FC<{ children: React.ReactNode }> = ({ chi
     }
   }, []);
 
+  const stealPoints = useCallback(
+    (fromTeamId: string, amount: number) => {
+      const receiver = teams[activeTeamIndex % teams.length];
+      if (!receiver || receiver.id === fromTeamId) return;
+      setTeams((prev) => {
+        const victim = prev.find((t) => t.id === fromTeamId);
+        const stolen = Math.min(victim?.score ?? 0, amount);
+        return prev.map((tm) => {
+          if (tm.id === fromTeamId) return { ...tm, score: Math.max(0, tm.score - stolen) };
+          if (tm.id === receiver.id) return { ...tm, score: tm.score + stolen };
+          return tm;
+        });
+      });
+      setLastScoredTeamId(receiver.id);
+      setTimeout(() => setLastScoredTeamId(null), 700);
+    },
+    [teams, activeTeamIndex]
+  );
+
+  const swapTeamScores = useCallback(
+    (otherTeamId: string) => {
+      const current = teams[activeTeamIndex % teams.length];
+      if (!current || current.id === otherTeamId) return;
+      setTeams((prev) => {
+        const curScore = prev.find((t) => t.id === current.id)?.score ?? 0;
+        const otherScore = prev.find((t) => t.id === otherTeamId)?.score ?? 0;
+        return prev.map((tm) => {
+          if (tm.id === current.id) return { ...tm, score: otherScore };
+          if (tm.id === otherTeamId) return { ...tm, score: curScore };
+          return tm;
+        });
+      });
+      setLastScoredTeamId(current.id);
+      setTimeout(() => setLastScoredTeamId(null), 700);
+    },
+    [teams, activeTeamIndex]
+  );
+
+  const doubleActiveTeamScore = useCallback(() => {
+    const current = teams[activeTeamIndex % teams.length];
+    if (!current) return;
+    setTeams((prev) =>
+      prev.map((tm) => (tm.id === current.id ? { ...tm, score: Math.max(20, tm.score * 2) } : tm))
+    );
+    setLastScoredTeamId(current.id);
+    setTimeout(() => setLastScoredTeamId(null), 700);
+  }, [teams, activeTeamIndex]);
+
   const configureTeams = useCallback((count: number, names: string[]) => {
     const safeCount = Math.min(4, Math.max(2, count));
     const next = DEFAULT_TEAMS.slice(0, safeCount).map((base, idx) => ({
@@ -173,6 +224,9 @@ export const ClassroomProvider: React.FC<{ children: React.ReactNode }> = ({ chi
         nextTurn,
         awardPoints,
         adjustTeamScore,
+        stealPoints,
+        swapTeamScores,
+        doubleActiveTeamScore,
         configureTeams,
         resetScores,
         soloStars,

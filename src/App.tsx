@@ -5,6 +5,7 @@ import {
   Award,
   BookOpen,
   CheckCircle2,
+  Flame,
   Gamepad2,
   Globe,
   MessageCircle,
@@ -14,6 +15,7 @@ import {
   Sparkles,
   Star,
   Square,
+  Swords,
   Users,
   Volume2,
   VolumeX,
@@ -26,6 +28,7 @@ import { ReadTimeView } from './components/games/ReadTimeView';
 import { WordTime1View } from './components/games/WordTime1View';
 import { WordTime2View } from './components/games/WordTime2View';
 import { TalkTimeView } from './components/games/TalkTimeView';
+import { ArcadeArenaView } from './components/games/ArcadeArenaView';
 import { TeamModal } from './components/TeamModal';
 
 const BOOKS = rawBooks as BookData[];
@@ -57,6 +60,7 @@ const ArcadeShell: React.FC = () => {
 
   const [selectedBookId, setSelectedBookId] = useState<string>(BOOKS[0].id);
   const [selectedUnitNum, setSelectedUnitNum] = useState<number | null>(null);
+  const [arenaOpen, setArenaOpen] = useState<boolean>(false);
   const [teamModalOpen, setTeamModalOpen] = useState(false);
   const [speakingText, setSpeakingText] = useState<string | null>(null);
 
@@ -71,10 +75,12 @@ const ArcadeShell: React.FC = () => {
       : null;
 
   useEffect(() => {
-    document.title = activeUnit
+    document.title = arenaOpen
+      ? 'Classroom Rivalry Arena | Teen2Teen Arcade'
+      : activeUnit
       ? `${activeUnit.title} | ${activeBook.title}`
       : `${activeBook.title} | Teen2Teen Classroom Arcade`;
-  }, [activeBook.title, activeUnit]);
+  }, [activeBook.title, activeUnit, arenaOpen]);
 
   const unitProgressCount = (bookId: string, unitNum: number) => {
     const prefix =
@@ -95,6 +101,7 @@ const ArcadeShell: React.FC = () => {
             className="brand-btn"
             onClick={() => {
               sfxTap();
+              setArenaOpen(false);
               setSelectedUnitNum(null);
             }}
           >
@@ -128,6 +135,7 @@ const ArcadeShell: React.FC = () => {
                     title={t('Click to set active team turn', 'Faol jamoani tanlash')}
                   >
                     <span>{tm.name}</span>
+                    {tm.streak >= 2 && <Flame size={15} aria-hidden="true" />}
                     <span className="team-score-badge">{tm.score}</span>
                   </button>
                 );
@@ -153,6 +161,19 @@ const ArcadeShell: React.FC = () => {
         </div>
 
         <div className="controls-cluster">
+          <button
+            type="button"
+            className="shell-btn"
+            aria-pressed={arenaOpen}
+            onClick={() => {
+              sfxTap();
+              setArenaOpen((v) => !v);
+            }}
+          >
+            <Swords size={18} aria-hidden="true" />
+            {t('Rivalry Arena', 'Arena')}
+          </button>
+
           <button
             type="button"
             className="shell-btn"
@@ -207,8 +228,24 @@ const ArcadeShell: React.FC = () => {
           <div className="rail-heading">
             <span>{t('6 Books · 72 Units', '6 Kitob · 72 Bo‘lim')}</span>
           </div>
+          <button
+            type="button"
+            className="book-tab"
+            data-series="Arena"
+            aria-current={arenaOpen ? 'page' : undefined}
+            onClick={() => {
+              sfxTap();
+              setArenaOpen(true);
+            }}
+          >
+            <span style={{ display: 'inline-flex', alignItems: 'center', gap: '8px' }}>
+              <Swords size={20} aria-hidden="true" />
+              <span>{t('Baamboozle Arena', 'Baamboozle Arena')}</span>
+            </span>
+            <span className="book-meta-pill">{t('3 Modes', '3 O‘yin')}</span>
+          </button>
           {BOOKS.map((book) => {
-            const isCurrent = book.id === activeBook.id;
+            const isCurrent = !arenaOpen && book.id === activeBook.id;
             return (
               <button
                 key={book.id}
@@ -218,6 +255,7 @@ const ArcadeShell: React.FC = () => {
                 aria-current={isCurrent ? 'page' : undefined}
                 onClick={() => {
                   sfxTap();
+                  setArenaOpen(false);
                   setSelectedBookId(book.id);
                   setSelectedUnitNum(null);
                 }}
@@ -233,7 +271,9 @@ const ArcadeShell: React.FC = () => {
         </nav>
 
         <main className="stage">
-          {!activeUnit ? (
+          {arenaOpen ? (
+            <ArcadeArenaView />
+          ) : !activeUnit ? (
             <>
               <section className="unit-hero animate-in">
                 <div className="unit-hero-left">

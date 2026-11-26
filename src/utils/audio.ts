@@ -73,6 +73,22 @@ export function sfxSpinTick() {
   playTone(680, 0.035, 'triangle', 0.07);
 }
 
+export function sfxTimerTick(urgent = false) {
+  playTone(urgent ? 880 : 620, 0.045, 'sine', urgent ? 0.11 : 0.05);
+}
+
+export function sfxBoom() {
+  playTone(150, 0.25, 'sawtooth', 0.16, 0);
+  playTone(95, 0.35, 'triangle', 0.18, 0.1);
+}
+
+export function sfxPowerUp() {
+  playTone(587.33, 0.1, 'triangle', 0.14, 0);
+  playTone(783.99, 0.1, 'triangle', 0.14, 0.07);
+  playTone(987.77, 0.12, 'triangle', 0.15, 0.14);
+  playTone(1174.66, 0.22, 'sine', 0.16, 0.21);
+}
+
 export function sfxVictory() {
   const notes = [523.25, 659.25, 783.99, 1046.5, 783.99, 1046.5];
   const times = [0, 0.09, 0.18, 0.27, 0.39, 0.49];
