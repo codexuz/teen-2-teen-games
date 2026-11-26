@@ -1,0 +1,18 @@
+[package]
+name = "teen2teen-classroom-arcade"
+version = "1.0.0"
+description = "Teen2Teen Classroom Arcade - Interactive Games for Desktop & Interactive Boards"
+authors = ["codexuz"]
+edition = "2021"
+
+[lib]
+name = "teen2teen_classroom_arcade_lib"
+crate-type = ["staticlib", "cdylib", "rlib"]
+
+[build-dependencies]
+tauri-build = { version = "2", features = [] }
+
+[dependencies]
+tauri = { version = "2", features = [] }
+serde = { version = "1", features = ["derive"] }
+serde_json = "1"

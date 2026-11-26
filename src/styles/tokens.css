@@ -1,0 +1,64 @@
+:root {
+  /* Palette: Toy-Block Arcade Console */
+  --bg-canvas: #F4F7FF;
+  --bg-surface: #FFFFFF;
+  --bg-subtle: #EEF2FF;
+  --shell-bg: #312E81;
+  --shell-border: #1E1B4B;
+  --shell-pill: #4338CA;
+  --shell-pill-border: #818CF8;
+
+  --ink-primary: #1E1B4B;
+  --ink-secondary: #475569;
+  --ink-muted: #64748B;
+  --ink-on-dark: #FFFFFF;
+
+  /* Series Colors (strict semantic assignment) */
+  --series-read: #FF5A36;
+  --series-read-shade: #C2410C;
+  --series-read-soft: #FFF1EE;
+
+  --series-talk: #0891B2;
+  --series-talk-bright: #06B6D4;
+  --series-talk-shade: #0E7490;
+  --series-talk-soft: #ECFEFF;
+
+  --series-word: #D97706;
+  --series-word-bright: #F59E0B;
+  --series-word-shade: #B45309;
+  --series-word-soft: #FFFBEB;
+
+  /* State Colors */
+  --state-success: #059669;
+  --state-success-bright: #10B981;
+  --state-success-shade: #047857;
+  --state-success-soft: #ECFDF5;
+
+  --state-error: #E11D48;
+  --state-error-shade: #9F1239;
+  --state-error-soft: #FFF1F2;
+
+  --state-primary: #4F46E5;
+  --state-primary-shade: #312E81;
+  --state-primary-soft: #EEF2FF;
+
+  --border-light: #CBD5E1;
+  --border-card: #DCE4F5;
+
+  /* Typography */
+  --font-display: 'Fredoka', system-ui, -apple-system, sans-serif;
+  --font-body: 'Nunito', system-ui, -apple-system, sans-serif;
+
+  /* Motion & Exponential Deceleration Easing */
+  --snap-ease: cubic-bezier(0.16, 1, 0.3, 1);
+  --lift-ease: cubic-bezier(0.22, 1, 0.36, 1);
+
+  /* Elevation */
+  --shadow-card: 0 8px 22px -6px rgba(30, 27, 75, 0.1);
+  --shadow-float: 0 16px 36px -10px rgba(30, 27, 75, 0.2);
+
+  /* Spacing & Radii */
+  --radius-card: 22px;
+  --radius-btn: 16px;
+  --radius-pill: 999px;
+}

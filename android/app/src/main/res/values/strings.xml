@@ -1,0 +1,7 @@
+<?xml version='1.0' encoding='utf-8'?>
+<resources>
+    <string name="app_name">Teen2Teen Arcade</string>
+    <string name="title_activity_main">Teen2Teen Arcade</string>
+    <string name="package_name">uz.codexuz.teen2teengames</string>
+    <string name="custom_url_scheme">uz.codexuz.teen2teengames</string>
+</resources>

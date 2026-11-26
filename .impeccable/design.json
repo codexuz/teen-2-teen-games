@@ -1,0 +1,61 @@
+{
+  "schemaVersion": 2,
+  "generatedAt": "2026-11-26T12:13:00+05:00",
+  "title": "Design System: Teen2Teen Classroom Arcade",
+  "extensions": {
+    "colorMeta": {
+      "playground-sky": { "role": "neutral", "displayName": "Playground Sky", "canonical": "#F4F7FF", "tonalRamp": ["#1E1B4B", "#4338CA", "#818CF8", "#C7D2FE", "#EEF2FF", "#F4F7FF"] },
+      "indigo-command": { "role": "primary", "displayName": "Indigo Command", "canonical": "#312E81", "tonalRamp": ["#1E1B4B", "#312E81", "#4338CA", "#6366F1", "#A5B4FC", "#EEF2FF"] },
+      "read-coral": { "role": "secondary", "displayName": "Read Coral", "canonical": "#FF5A36", "tonalRamp": ["#9A3412", "#C2410C", "#FF5A36", "#FB923C", "#FED7AA", "#FFF1EE"] },
+      "talk-cyan": { "role": "tertiary", "displayName": "Talk Cyan", "canonical": "#0891B2", "tonalRamp": ["#155E75", "#0E7490", "#0891B2", "#06B6D4", "#A5F3FC", "#ECFEFF"] },
+      "word-amber": { "role": "tertiary", "displayName": "Word Amber", "canonical": "#F59E0B", "tonalRamp": ["#92400E", "#B45309", "#D97706", "#F59E0B", "#FDE68A", "#FFFBEB"] }
+    },
+    "typographyMeta": {
+      "display": { "displayName": "Fredoka Display", "purpose": "Unit titles, numerals, and arcade buttons." },
+      "body": { "displayName": "Nunito Body", "purpose": "Stories, bilingual hints, and game options." }
+    },
+    "shadows": [
+      { "name": "card-elevation", "value": "0 8px 22px -6px rgba(30, 27, 75, 0.1)", "purpose": "Resting elevation for unit cards and panels." },
+      { "name": "tactile-lip", "value": "0 5px 0 rgba(30, 27, 75, 0.25), 0 10px 20px -6px rgba(30, 27, 75, 0.16)", "purpose": "Physical toy-block push depth." }
+    ],
+    "motion": [
+      { "name": "snap-ease", "value": "cubic-bezier(0.16, 1, 0.3, 1)", "purpose": "Fast exponential deceleration for taps and entries." }
+    ],
+    "breakpoints": [
+      { "name": "tablet", "value": "960px" }
+    ]
+  },
+  "components": [
+    {
+      "name": "Toy-Block Button",
+      "kind": "button",
+      "refersTo": "button-primary",
+      "description": "Primary tactile push button for classroom games.",
+      "html": "<button class=\"ds-toy-btn\">Play Now</button>",
+      "css": ".ds-toy-btn { background: #4F46E5; color: #FFFFFF; border: 2px solid transparent; border-radius: 16px; padding: 12px 20px; font-weight: 700; box-shadow: 0 5px 0 #312E81, 0 10px 20px -6px rgba(30, 27, 75, 0.16); transition: transform 0.14s cubic-bezier(0.16, 1, 0.3, 1); } .ds-toy-btn:hover { transform: translateY(-2px); } .ds-toy-btn:active { transform: translateY(3px); box-shadow: 0 2px 0 #312E81; } .ds-toy-btn:focus-visible { outline: 3px solid #F59E0B; outline-offset: 3px; }"
+    }
+  ],
+  "narrative": {
+    "northStar": "Toy-Block Arcade Console",
+    "overview": "Teen2Teen Classroom Arcade turns 6 children's English workbooks (72 units) into a joyful, tactile classroom console readable from the back row of an interactive whiteboard and effortless to tap on an Android tablet.",
+    "keyCharacteristics": [
+      "Tactile 3D push-button depth without uneven rounded corner borders.",
+      "Strict color-coding across the 3 book families: Coral (#FF5A36) for Read Time, Cyan (#0891B2) for Talk Time, and Amber (#F59E0B) for Word Time.",
+      "Self-hosted Fredoka and Nunito typography for 100% offline classroom reliability."
+    ],
+    "rules": [
+      { "name": "The Series Color Rule", "body": "Coral, Cyan, and Amber belong exclusively to Read Time, Talk Time, and Word Time respectively.", "section": "colors" },
+      { "name": "The Shape + Icon + Fill Rule", "body": "Every interactive game state encodes correctness with an explicit icon and shape change alongside color.", "section": "colors" }
+    ],
+    "dos": [
+      "Do encode game states with shape + icon + color together.",
+      "Do keep motion on compositor transform and opacity with exponential ease-out.",
+      "Do preserve >=48px tap targets for interactive boards and Android touchscreens."
+    ],
+    "donts": [
+      "Don't place eyebrow/kicker labels above headings.",
+      "Don't mix thick border-bottom strokes onto rounded cards; use layered box-shadow instead.",
+      "Don't fetch remote fonts or audio at runtime."
+    ]
+  }
+}
